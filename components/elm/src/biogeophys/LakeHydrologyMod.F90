@@ -30,7 +30,7 @@ module LakeHydrologyMod
   use FrictionVelocityType , only : frictionvel_type
   use LakeStateType        , only : lakestate_type
   use SoilStateType        , only : soilstate_type
-  use elm_varcon           , only : snw_rds_min
+  use elm_varcon           , only : snw_rds_min, snw_rds_fac, snw_rds_off, snw_tc_min
 
   use timeinfoMod
   !
@@ -329,8 +329,11 @@ contains
              aerosol_vars%mss_dst_col_col(c)  = 0._r8
              aerosol_vars%mss_dst_top_col(c)  = 0._r8
              ! call waterstate_vars%Reset(column=c)
-             col_ws%snw_rds(c,0) = snw_rds_min
-
+             if (use_extrasnowlayers) then
+               col_ws%snw_rds(c,0) = snw_rds_fac * max(min(forc_t(t) - tfrz), 0._r8), snw_tc_min) + snw_rds_off
+             else
+               col_ws%snw_rds(c,0) = snw_rds_min
+             end if
          end if
 
          ! The change of ice partial density of surface node due to precipitation.

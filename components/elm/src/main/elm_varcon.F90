@@ -220,7 +220,13 @@ module elm_varcon
   ! snow physical constants
   !------------------------------------------------------------------
   ! minimum allowed snow effective radius (also "fresh snow" value) [microns]
-  real(r8), public, parameter :: snw_rds_min = 54.526_r8    
+  real(r8), public, parameter :: snw_rds_min = 54.526_r8
+  ! initial snow effective radius at 0 deg. C [microns]
+  real(r8), public, parameter :: snw_rds_off = 204.5_r8
+  ! minimum temperature of variable initial snow effective radius [deg. C]
+  real(r8), public, parameter :: snw_tc_min = -30.0_r8
+  ! initial snow effective radius factor [microns K-1]
+  real(r8), public, parameter :: snw_rds_fac = (snw_rds_off - snw_rds_min) / (-snw_tc_min)
   !-----------------------------------------------------------------------
 
 contains

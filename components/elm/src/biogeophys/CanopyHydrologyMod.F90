@@ -26,7 +26,7 @@ module CanopyHydrologyMod
   use ColumnDataType    , only : col_es, col_ws, col_wf  
   use VegetationType    , only : veg_pp
   use VegetationDataType, only : veg_ws, veg_wf  
-  use elm_varcon        , only : snw_rds_min
+  use elm_varcon        , only : snw_rds_min, snw_rds_fac, snw_rds_off, snw_tc_min
   use pftvarcon         , only : irrigated
   use GridcellType      , only : grc_pp
   use timeinfoMod, only : dtime_mod
@@ -685,7 +685,7 @@ contains
                 ! intitialize SNICAR variables for fresh snow:
                 call aerosol_vars%Reset(column=c)
                 ! call waterstate_vars%Reset(column=c)
-                col_ws%snw_rds(c,0) = snw_rds_min
+                col_ws%snw_rds(c,0) = snw_rds_fac * max(min(forc_t(t) - tfrz), 0._r8), snw_tc_min) + snw_rds_off
              end if             
           end if
 
