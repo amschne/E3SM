@@ -330,7 +330,7 @@ contains
              aerosol_vars%mss_dst_top_col(c)  = 0._r8
              ! call waterstate_vars%Reset(column=c)
              if (use_extrasnowlayers) then
-               col_ws%snw_rds(c,0) = snw_rds_fac * max(min(forc_t(t) - tfrz), 0._r8), snw_tc_min) + snw_rds_off
+               col_ws%snw_rds(c,0) = snw_rds_fac * max(min(forc_t(t) - tfrz, 0._r8), snw_tc_min) + snw_rds_off
              else
                col_ws%snw_rds(c,0) = snw_rds_min
              end if

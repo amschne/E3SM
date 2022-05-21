@@ -685,7 +685,7 @@ contains
                 ! intitialize SNICAR variables for fresh snow:
                 call aerosol_vars%Reset(column=c)
                 ! call waterstate_vars%Reset(column=c)
-                col_ws%snw_rds(c,0) = snw_rds_fac * max(min(forc_t(t) - tfrz), 0._r8), snw_tc_min) + snw_rds_off
+                col_ws%snw_rds(c,0) = snw_rds_fac * max(min(forc_t(t) - tfrz, 0._r8), snw_tc_min) + snw_rds_off
              end if             
           end if
 
